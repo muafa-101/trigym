@@ -1,0 +1,1 @@
+{"version":2,"defects":[],"times":{"Tests\\Feature\\TriGymTest::test_home_page_loads_successfully":0.066,"Tests\\Feature\\TriGymTest::test_signin_and_signup_pages_load":0.024,"Tests\\Feature\\TriGymTest::test_member_authentication_and_dashboard":0.117,"Tests\\Feature\\TriGymTest::test_user_management_crud":0.066}}
