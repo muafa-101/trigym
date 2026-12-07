@@ -32,8 +32,24 @@
             <h2 class="font-display text-[1.3rem] uppercase text-white">✏️ Form Edit Member</h2>
         </div>
 
-        <form action="{{ route('users.update', $targetUser->id) }}" method="POST" class="px-6 py-6 flex flex-col gap-5">
+        <form action="{{ route('users.update', $targetUser->id) }}" method="POST" enctype="multipart/form-data" class="px-6 py-6 flex flex-col gap-5">
             @csrf
+
+            <div class="flex items-center gap-4 flex-wrap">
+                @include('partials.user-avatar', ['user' => $targetUser, 'size' => 88])
+                <div class="flex-1 flex flex-col gap-1.5 min-w-[220px]">
+                    <label for="photo" class="text-[0.85rem] font-semibold text-[#333]">
+                        Foto Profil (JPG, PNG, WEBP — Maks. 2MB)
+                    </label>
+                    <input
+                        id="photo"
+                        type="file"
+                        name="photo"
+                        accept="image/jpeg,image/png,image/webp"
+                        class="w-full border-2 border-[#006A8B] rounded-[10px] px-3 py-2 text-sm bg-white focus:outline-none focus:border-[#C42B6F] transition-colors"
+                    >
+                </div>
+            </div>
 
             <div class="flex flex-col gap-1.5">
                 <label for="name" class="text-[0.85rem] font-semibold text-[#333]">

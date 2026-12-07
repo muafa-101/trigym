@@ -57,8 +57,13 @@
                         <tr class="border-t border-[#E5E5E5] hover:bg-[#F9F9F9] transition-colors">
                             <td class="px-4 py-3 text-[#555] text-center">{{ $i + 1 }}</td>
                             <td class="px-4 py-3">
-                                <div class="font-semibold text-[#222]">{{ $u->name }}</div>
-                                <div class="text-[0.75rem] text-[#006A8B] font-display">{{ $u->memberCode() }}</div>
+                                <div class="flex items-center gap-3">
+                                    @include('partials.user-avatar', ['user' => $u, 'size' => 40])
+                                    <div>
+                                        <div class="font-semibold text-[#222]">{{ $u->name }}</div>
+                                        <div class="text-[0.75rem] text-[#006A8B] font-display">{{ $u->memberCode() }}</div>
+                                    </div>
+                                </div>
                             </td>
                             <td class="px-4 py-3 text-[#555] break-all">{{ $u->email }}</td>
                             <td class="px-4 py-3 text-[#555]">

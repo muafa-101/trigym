@@ -6,6 +6,8 @@ use App\Models\Program;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class TriGymTest extends TestCase
@@ -146,5 +148,41 @@ class TriGymTest extends TestCase
         $response = $this->actingAs($admin)->post('/users/delete/'.$newUser->id);
         $response->assertRedirect('/users');
         $this->assertDatabaseMissing('users', ['id' => $newUser->id]);
+    }
+
+    public function test_user_profile_photo_defaults_to_icon_and_can_be_uploaded(): void
+    {
+        Storage::fake('public');
+
+        $user = User::where('email', 'abdoel@example.com')->first();
+        $this->assertNotNull($user);
+        $this->assertNull($user->photo);
+        $this->assertNull($user->photoUrl());
+
+        $dashboard = $this->actingAs($user)->get('/dashboard');
+        $dashboard->assertStatus(200);
+        $dashboard->assertSee('Foto profil default');
+
+        $file = UploadedFile::fake()->image('avatar.jpg', 200, 200);
+
+        $response = $this->actingAs($user)->post('/users/update/'.$user->id, [
+            'name' => $user->name,
+            'email' => $user->email,
+            'status' => $user->status,
+            'package_id' => $user->package_id,
+            'photo' => $file,
+        ]);
+
+        $response->assertRedirect('/users');
+
+        $user->refresh();
+        $this->assertNotNull($user->photo);
+        $this->assertStringStartsWith('profile-photos/', $user->photo);
+        Storage::disk('public')->assertExists($user->photo);
+        $this->assertNotNull($user->photoUrl());
+
+        $dashboardAfter = $this->actingAs($user)->get('/dashboard');
+        $dashboardAfter->assertStatus(200);
+        $dashboardAfter->assertSee('storage/'.$user->photo);
     }
 }

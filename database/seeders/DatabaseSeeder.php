@@ -129,7 +129,7 @@ class DatabaseSeeder extends Seeder
                 'name' => 'Abdoel Fatah',
                 'password' => Hash::make('password123'),
                 'status' => 'Aktif',
-                'photo' => 'assets/logo.png',
+                'photo' => null,
                 'package_id' => $yearly->id,
                 'expires_at' => Carbon::today()->addYear(),
             ]

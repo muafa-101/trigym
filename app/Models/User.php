@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Storage;
 use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
 
 class User extends Authenticatable implements JWTSubject
@@ -89,5 +90,18 @@ class User extends Authenticatable implements JWTSubject
         $diff = $now->diff($this->expires_at);
 
         return $diff->invert === 1 ? 0 : (int) $diff->days;
+    }
+
+    public function photoUrl(): ?string
+    {
+        if (empty($this->photo)) {
+            return null;
+        }
+
+        if (Storage::disk('public')->exists($this->photo)) {
+            return asset('storage/'.ltrim($this->photo, '/'));
+        }
+
+        return null;
     }
 }

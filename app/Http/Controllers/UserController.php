@@ -9,6 +9,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -64,7 +65,7 @@ class UserController extends Controller
         ]);
 
         $validated['password'] = Hash::make($validated['password']);
-        $validated['photo'] = 'assets/logo.png';
+        $validated['photo'] = null;
 
         if (! empty($validated['package_id']) && empty($validated['expires_at'])) {
             $package = Package::find($validated['package_id']);
@@ -112,7 +113,18 @@ class UserController extends Controller
             'status' => ['required', 'string', 'in:Aktif,Nonaktif'],
             'package_id' => ['nullable', 'exists:packages,id'],
             'expires_at' => ['nullable', 'date'],
+            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
+
+        if ($request->hasFile('photo')) {
+            if (! empty($targetUser->photo) && Storage::disk('public')->exists($targetUser->photo)) {
+                Storage::disk('public')->delete($targetUser->photo);
+            }
+
+            $validated['photo'] = $request->file('photo')->store('profile-photos', 'public');
+        } else {
+            unset($validated['photo']);
+        }
 
         if (! empty($validated['password'])) {
             $validated['password'] = Hash::make($validated['password']);
@@ -141,6 +153,10 @@ class UserController extends Controller
 
         if (Auth::id() === $targetUser->id) {
             return redirect()->route('users.index')->withErrors(['error' => 'Anda tidak dapat menghapus akun yang sedang digunakan untuk login.']);
+        }
+
+        if (! empty($targetUser->photo) && Storage::disk('public')->exists($targetUser->photo)) {
+            Storage::disk('public')->delete($targetUser->photo);
         }
 
         $targetUser->delete();

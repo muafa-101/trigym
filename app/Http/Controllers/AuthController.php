@@ -93,7 +93,7 @@ class AuthController extends Controller
             'email' => $validated['email'],
             'password' => Hash::make($validated['password']),
             'status' => 'Aktif',
-            'photo' => 'assets/1.jpeg',
+            'photo' => null,
             'package_id' => $package?->id,
             'expires_at' => $expiresAt,
         ]);

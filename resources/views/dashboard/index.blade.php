@@ -12,6 +12,9 @@
             </a>
         </div>
         <div class="mt-[6px] bg-[#0090BE] p-5 min-[901px]:p-7 flex flex-col min-[601px]:flex-row gap-5 min-[601px]:gap-6 min-[601px]:items-center">
+            <div class="flex justify-center min-[601px]:justify-start">
+                @include('partials.user-avatar', ['user' => $member, 'size' => 120])
+            </div>
             <div class="flex-1 flex flex-col gap-1 text-white self-stretch justify-between">
                 <div class="mt-auto">
                     <h1 id="user-name" class="font-display text-[1.4rem] min-[901px]:text-[2.3rem] leading-[1.05] mb-3">{{ $member->name }}</h1>
