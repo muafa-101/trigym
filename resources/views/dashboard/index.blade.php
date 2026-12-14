@@ -5,10 +5,10 @@
 
     <!-- Kartu Profil -->
     <section id="profil" class="border-[4px] border-white rounded-[20px] overflow-hidden bg-white">
-        <div class="bg-[#0090BE] h-[36px] px-5 flex items-center justify-between">
+        <div class="bg-[#0090BE] min-h-[44px] px-5 py-1.5 flex items-center justify-between gap-3">
             <span class="font-display text-white text-[0.85rem] tracking-[2px] uppercase">TriGym Member Card</span>
-            <a href="{{ route('users.edit', $member->id) }}" class="font-display text-white text-[0.75rem] uppercase tracking-wider bg-[#006A8B] px-3 py-1 rounded-full hover:bg-[#C42B6F] transition-all">
-                ✏️ Edit Profil
+            <a href="{{ route('users.edit', $member->id) }}" class="font-display inline-flex items-center justify-center text-[0.85rem] px-4 py-[3px] text-[#006A8B] bg-white border-2 border-white rounded-full transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FBC436] hover:border-[#FBC436] hover:text-white focus-visible:outline-3 focus-visible:outline-[#C42B6F]">
+                Edit Profil
             </a>
         </div>
         <div class="mt-[6px] bg-[#0090BE] p-5 min-[901px]:p-7 flex flex-col min-[601px]:flex-row gap-5 min-[601px]:gap-6 min-[601px]:items-center">

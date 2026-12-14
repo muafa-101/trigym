@@ -10,7 +10,7 @@
                 <h1 class="font-display text-[1.8rem] leading-none uppercase">Edit Informasi Member</h1>
                 <p class="text-[0.78rem] mt-1 tracking-wide opacity-80">Method edit() &rarr; Perbarui data member {{ $targetUser->memberCode() }} ({{ $targetUser->name }})</p>
             </div>
-            <a href="{{ route('users.index') }}" class="font-display px-5 py-2 text-[0.85rem] uppercase text-[#006A8B] bg-white rounded-full transition-all duration-200 hover:bg-[#FBC436] hover:text-white hover:-translate-y-0.5">
+            <a href="{{ route('dashboard.index') }}" class="font-display inline-flex items-center justify-center px-5 py-[5px] text-[0.95rem] text-white border-2 border-white rounded-full transition-all duration-200 hover:bg-white hover:text-[#006A8B] hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-[#C42B6F]">
                 &larr; Kembali
             </a>
         </div>
@@ -141,11 +141,11 @@
                 >
             </div>
 
-            <div class="flex items-center gap-4 pt-2 flex-wrap">
-                <button type="submit" class="font-display px-8 py-2.5 text-[1rem] uppercase text-white bg-[#006A8B] rounded-full cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#005070] focus-visible:outline-3 focus-visible:outline-[#C42B6F] focus-visible:outline-offset-3">
+            <div class="flex items-center gap-3 pt-2 flex-wrap">
+                <button type="submit" class="font-display inline-flex items-center justify-center px-6 py-[7px] text-[0.95rem] text-white bg-[#006A8B] border-2 border-[#006A8B] rounded-full cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#005070] hover:border-[#005070] focus-visible:outline-3 focus-visible:outline-[#C42B6F] focus-visible:outline-offset-3">
                     Perbarui Informasi
                 </button>
-                <a href="{{ route('users.index') }}" class="font-display px-8 py-2 text-[1rem] uppercase text-[#006A8B] border-2 border-[#006A8B] rounded-full transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#006A8B] hover:text-white focus-visible:outline-3 focus-visible:outline-[#C42B6F]">
+                <a href="{{ route('dashboard.index') }}" class="font-display inline-flex items-center justify-center px-6 py-[7px] text-[0.95rem] text-[#006A8B] border-2 border-[#006A8B] rounded-full transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#006A8B] hover:text-white focus-visible:outline-3 focus-visible:outline-[#C42B6F]">
                     Batal
                 </a>
             </div>
