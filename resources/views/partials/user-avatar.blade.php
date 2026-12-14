@@ -7,7 +7,11 @@
 @if ($photoUrl)
     <img
         src="{{ $photoUrl }}"
-        alt="{{ $user->name }}"
+        alt="Foto profil {{ $user->name }}"
+        width="{{ $size }}"
+        height="{{ $size }}"
+        loading="lazy"
+        decoding="async"
         style="width: {{ $size }}px; height: {{ $size }}px; border: 3px solid #ffffff; background-color: #006A8B;"
         class="rounded-full object-cover shrink-0"
     >

@@ -1,2 +1,10 @@
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /dashboard
+Disallow: /programs
+Disallow: /users
+Disallow: /enroll
+Disallow: /generate-code
+Disallow: /api/
+
+Sitemap: http://localhost:8000/sitemap.xml

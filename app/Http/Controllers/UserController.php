@@ -23,7 +23,9 @@ class UserController extends Controller
         $member = Auth::user();
 
         return view('users.index', [
-            'pageTitle' => 'TRIGYM - Pengelolaan User & Member',
+            'pageTitle' => 'Pengelolaan Member & User - TriGym',
+            'metaDescription' => 'Kelola daftar akun member, paket membership, dan status keaktifan anggota TriGym.',
+            'metaRobots' => 'noindex, nofollow',
             'header' => 'dashboard',
             'footer' => 'app',
             'bodyClass' => 'min-h-screen flex flex-col',
@@ -41,7 +43,9 @@ class UserController extends Controller
         $packages = Package::all();
 
         return view('users.create', [
-            'pageTitle' => 'TRIGYM - Tambah User Baru',
+            'pageTitle' => 'Tambah Member Baru - TriGym',
+            'metaDescription' => 'Tambahkan member baru TriGym lengkap dengan status keanggotaan, paket, dan tanggal kedaluwarsa.',
+            'metaRobots' => 'noindex, nofollow',
             'header' => 'dashboard',
             'footer' => 'app',
             'bodyClass' => 'min-h-screen flex flex-col',
@@ -89,7 +93,9 @@ class UserController extends Controller
         $packages = Package::all();
 
         return view('users.edit', [
-            'pageTitle' => 'TRIGYM - Edit Informasi User',
+            'pageTitle' => 'Edit Profil '.$targetUser->name.' - TriGym',
+            'metaDescription' => 'Perbarui informasi akun, foto profil, status keaktifan, dan paket membership untuk '.$targetUser->name.'.',
+            'metaRobots' => 'noindex, nofollow',
             'header' => 'dashboard',
             'footer' => 'app',
             'bodyClass' => 'min-h-screen flex flex-col',

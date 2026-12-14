@@ -6,8 +6,8 @@ $labelClass = 'pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text
 
 @section('content')
 <main class="grid flex-1 place-items-center px-4 py-10">
-    <div class="w-full max-w-md rounded-[20px] border-2 border-blue-300 bg-[#F1F1F1] p-6 shadow-[0_16px_30px_rgba(0,0,0,0.2)] sm:p-9">
-        <h1 class="font-display text-center text-[2.2rem] leading-tight text-[#C42B6F]">Selamat Datang Kembali</h1>
+    <section aria-labelledby="signin-heading" class="w-full max-w-md rounded-[20px] border-2 border-blue-300 bg-[#F1F1F1] p-6 shadow-[0_16px_30px_rgba(0,0,0,0.2)] sm:p-9">
+        <h1 id="signin-heading" class="font-display text-center text-[2.2rem] leading-tight text-[#C42B6F]">Selamat Datang Kembali</h1>
         <p class="mt-1 text-center text-sm text-slate-600">Masuk untuk melihat dashboard member kamu.</p>
 
         @if ($errors->any())
@@ -30,6 +30,6 @@ $labelClass = 'pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text
         </form>
 
         <p class="mt-6 text-center text-sm text-slate-600">Belum punya akun? <a href="{{ route('register') }}" class="font-semibold text-[#C42B6F] hover:underline">Daftar</a></p>
-    </div>
+    </section>
 </main>
 @endsection

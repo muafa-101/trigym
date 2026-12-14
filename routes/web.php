@@ -17,8 +17,61 @@ use Illuminate\Support\Facades\Route;
 | Controller terkait dengan arsitektur RESTful CRUD (Pertemuan 10).
 */
 
-// 1. Halaman Beranda (Landing Page)
+// 1. Halaman Beranda & Informasi Legal (Publik)
 Route::get('/', [HomeController::class, 'index'])->name('home.index');
+
+Route::get('/kebijakan-privasi', fn () => view('legal.show', [
+    'pageTitle' => 'Kebijakan Privasi - TriGym',
+    'metaDescription' => 'Kebijakan privasi TriGym mengenai perlindungan data pribadi anggota, riwayat check-in, dan informasi keanggotaan.',
+    'header' => 'auth',
+    'footer' => 'legal',
+    'bodyClass' => 'flex min-h-screen flex-col',
+    'heading' => 'Kebijakan Privasi TriGym',
+    'intro' => 'Kami menjaga kerahasiaan dan keamanan data pribadi seluruh anggota TriGym.',
+    'sections' => [
+        ['title' => 'Data yang Kami Kumpulkan', 'body' => 'TriGym mengumpulkan nama lengkap, alamat email, foto profil opsional, pilihan paket membership, dan catatan check-in untuk keperluan layanan keanggotaan.'],
+        ['title' => 'Penggunaan Data', 'body' => 'Data digunakan secara internal untuk verifikasi akses gym, pendaftaran kelas latihan, dan informasi masa aktif paket membership.'],
+    ],
+]))->name('legal.privacy');
+
+Route::get('/syarat-ketentuan', fn () => view('legal.show', [
+    'pageTitle' => 'Syarat & Ketentuan - TriGym',
+    'metaDescription' => 'Syarat dan ketentuan keanggotaan TriGym terkait penggunaan fasilitas, jadwal kelas, dan masa berlaku paket membership.',
+    'header' => 'auth',
+    'footer' => 'legal',
+    'bodyClass' => 'flex min-h-screen flex-col',
+    'heading' => 'Syarat & Ketentuan TriGym',
+    'intro' => 'Ketentuan penggunaan fasilitas dan layanan keanggotaan di pusat kebugaran TriGym.',
+    'sections' => [
+        ['title' => 'Keanggotaan & Akses', 'body' => 'Member wajib melakukan check-in menggunakan kode digital sebelum menggunakan area latihan serta menjaga kebersihan peralatan.'],
+        ['title' => 'Kelas & Masa Aktif', 'body' => 'Pendaftaran kelas mengikuti kuota jadwal yang tersedia, dan akses fasilitas berlaku sesuai masa aktif paket yang dipilih.'],
+    ],
+]))->name('legal.terms');
+
+Route::get('/sitemap.xml', function () {
+    $urls = [
+        ['loc' => route('home.index'), 'changefreq' => 'weekly', 'priority' => '1.0'],
+        ['loc' => route('login'), 'changefreq' => 'monthly', 'priority' => '0.6'],
+        ['loc' => route('register'), 'changefreq' => 'monthly', 'priority' => '0.8'],
+        ['loc' => route('legal.privacy'), 'changefreq' => 'yearly', 'priority' => '0.3'],
+        ['loc' => route('legal.terms'), 'changefreq' => 'yearly', 'priority' => '0.3'],
+    ];
+
+    $xml = '<?xml version="1.0" encoding="UTF-8"?>'."\n"
+        .'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'."\n";
+
+    foreach ($urls as $item) {
+        $xml .= "  <url>\n"
+            .'    <loc>'.e($item['loc'])."</loc>\n"
+            .'    <changefreq>'.$item['changefreq']."</changefreq>\n"
+            .'    <priority>'.$item['priority']."</priority>\n"
+            ."  </url>\n";
+    }
+
+    $xml .= '</urlset>';
+
+    return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
+})->name('sitemap');
 
 // 2. Rute Autentikasi (Sign In, Sign Up, Logout)
 Route::middleware('guest')->group(function () {
@@ -64,13 +117,13 @@ Route::middleware('auth')->group(function () {
     Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy.delete');
 });
 
-// 4. Kompatibilitas URL Lama (.php)
-Route::redirect('/index.php', '/');
-Route::redirect('/dashboard.php', '/dashboard');
-Route::redirect('/signin.php', '/signin');
-Route::redirect('/signup.php', '/signup');
-Route::redirect('/programs.php', '/programs');
-Route::redirect('/users.php', '/users');
+// 4. Kompatibilitas URL Lama (.php) -> Redirect permanen 301 ke URL deskriptif
+Route::permanentRedirect('/index.php', '/');
+Route::permanentRedirect('/dashboard.php', '/dashboard');
+Route::permanentRedirect('/signin.php', '/signin');
+Route::permanentRedirect('/signup.php', '/signup');
+Route::permanentRedirect('/programs.php', '/programs');
+Route::permanentRedirect('/users.php', '/users');
 Route::post('/generate-code.php', [GenerateCodeController::class, 'index'])->middleware('auth');
 Route::post('/enroll.php', [EnrollController::class, 'store'])->middleware('auth');
 Route::post('/logout.php', [AuthController::class, 'logout'])->middleware('auth');

@@ -185,4 +185,44 @@ class TriGymTest extends TestCase
         $dashboardAfter->assertStatus(200);
         $dashboardAfter->assertSee('storage/'.$user->photo);
     }
+
+    public function test_seo_metadata_sitemap_and_descriptive_urls(): void
+    {
+        $home = $this->get('/');
+        $home->assertStatus(200);
+        $home->assertSee('<meta name="description"', false);
+        $home->assertSee('<link rel="canonical"', false);
+        $home->assertSee('<h1', false);
+
+        $sitemap = $this->get('/sitemap.xml');
+        $sitemap->assertStatus(200);
+        $sitemap->assertHeader('Content-Type', 'application/xml; charset=UTF-8');
+        $sitemap->assertSee('/kebijakan-privasi', false);
+        $sitemap->assertSee('/syarat-ketentuan', false);
+
+        $this->get('/kebijakan-privasi')->assertStatus(200)->assertSee('Kebijakan Privasi TriGym');
+        $this->get('/syarat-ketentuan')->assertStatus(200)->assertSee('Syarat & Ketentuan TriGym');
+        $this->get('/index.php')->assertStatus(301)->assertRedirect('/');
+
+        $user = User::where('email', 'abdoel@example.com')->first();
+        $this->actingAs($user)->get('/dashboard')->assertSee('noindex, nofollow', false);
+    }
+
+    public function test_programs_page_uses_api_endpoint_with_auth(): void
+    {
+        $this->getJson('/api/programs')->assertStatus(401);
+
+        $user = User::where('email', 'abdoel@example.com')->first();
+        $this->assertNotNull($user);
+
+        $this->actingAs($user)
+            ->get('/programs')
+            ->assertStatus(200)
+            ->assertSee('/api/programs', false);
+
+        $this->actingAs($user)
+            ->getJson('/api/programs')
+            ->assertStatus(200)
+            ->assertJsonStructure(['programs' => [['id', 'nama', 'deskripsi']]]);
+    }
 }

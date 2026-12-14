@@ -4,7 +4,7 @@
 <main class="w-full max-w-[960px] mx-4 min-[1010px]:mx-auto mt-6 mb-12 p-4 min-[901px]:p-5 bg-[#F1F1F1] rounded-[20px] border-[3px] border-[#006A8B] flex flex-col gap-6">
 
     <!-- Kartu Profil -->
-    <section id="profil" class="border-[4px] border-white rounded-[20px] overflow-hidden bg-white">
+    <section id="profil" aria-labelledby="user-name" class="border-[4px] border-white rounded-[20px] overflow-hidden bg-white">
         <div class="bg-[#0090BE] min-h-[44px] px-5 py-1.5 flex items-center justify-between gap-3">
             <span class="font-display text-white text-[0.85rem] tracking-[2px] uppercase">TriGym Member Card</span>
             <a href="{{ route('users.edit', $member->id) }}" class="font-display inline-flex items-center justify-center text-[0.85rem] px-4 py-[3px] text-[#006A8B] bg-white border-2 border-white rounded-full transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FBC436] hover:border-[#FBC436] hover:text-white focus-visible:outline-3 focus-visible:outline-[#C42B6F]">
@@ -32,17 +32,18 @@
 
         <div class="flex flex-col gap-5">
 
-            <section id="status" class="border-[4px] border-white rounded-[20px] overflow-hidden bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(0,0,0,0.25)]">
+            <section id="status" aria-labelledby="heading-status" class="border-[4px] border-white rounded-[20px] overflow-hidden bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(0,0,0,0.25)]">
                 <div class="{{ $gymStatus->bannerClass() }} px-6 py-4 flex items-center justify-between gap-4 flex-wrap">
                     <div class="text-white">
-                        <h2 class="font-display text-[1.7rem] leading-none">Status Gym :</h2>
+                        <h2 id="heading-status" class="font-display text-[1.7rem] leading-none">Status Gym :</h2>
                         <p class="font-display text-[0.7rem] mt-2 tracking-wide">{{ $gymStatus->summary() }}</p>
                     </div>
                     <span class="{{ $gymStatus->badgeClass() }} font-display text-[1.5rem] uppercase text-white rounded-[10px] px-6 py-1 select-none">{{ $gymStatus->label() }}</span>
                 </div>
             </section>
 
-            <section id="kelas" class="border-[4px] border-white rounded-[20px] overflow-hidden bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(0,0,0,0.25)]">
+            <section id="kelas" aria-labelledby="heading-kelas" class="border-[4px] border-white rounded-[20px] overflow-hidden bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(0,0,0,0.25)]">
+                <h2 id="heading-kelas" class="sr-only">Jadwal dan Pendaftaran Kelas</h2>
                 <details open class="group bg-[#FDDE8F]">
                     <summary class="list-none cursor-pointer bg-[#FBC436] px-5 py-4 flex items-center gap-4 flex-wrap focus-visible:outline-3 focus-visible:outline-[#C42B6F]">
                         @if ($primary !== null)
@@ -82,8 +83,11 @@
             </section>
         </div>
 
-        <aside class="relative aspect-square w-full rounded-[16px] overflow-hidden border border-[#FF4444] bg-[#E5E5E5] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(0,0,0,0.25)]">
-            <img src="{{ asset('assets/LOWONGAN.png') }}" alt="GYM-BUD" class="w-full h-full object-cover">
+        <aside aria-label="Maskot Gym-Bud" class="relative aspect-square w-full rounded-[16px] overflow-hidden border border-[#FF4444] bg-[#E5E5E5] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(0,0,0,0.25)]">
+            <picture>
+                <source srcset="{{ asset('assets/LOWONGAN.webp') }}" type="image/webp">
+                <img src="{{ asset('assets/LOWONGAN.png') }}" alt="Ilustrasi maskot Gym-Bud TriGym" width="400" height="400" loading="lazy" decoding="async" class="w-full h-full object-cover">
+            </picture>
             <div class="absolute inset-x-0 bottom-0 bg-[#FF4444] text-white text-center px-3 py-2 rounded-t-[10px]">
                 <p class="font-display text-[1.25rem] leading-tight">GYM-BUD Sedang marah</p>
                 <p class="font-display text-[0.7rem]">Karna Avatarnya masih bentuk lowongan</p>
@@ -92,9 +96,9 @@
     </div>
 
     <!-- Aktivitas -->
-    <section id="aktivitas" class="border-[4px] border-white rounded-[20px] overflow-hidden bg-white">
+    <section id="aktivitas" aria-labelledby="heading-aktivitas" class="border-[4px] border-white rounded-[20px] overflow-hidden bg-white">
         <div class="bg-[#8DD63F] px-5 py-5 min-[901px]:px-8">
-            <h2 class="font-display text-[1.4rem] text-white mb-3 uppercase">Aktivitas Bulan Ini</h2>
+            <h2 id="heading-aktivitas" class="font-display text-[1.4rem] text-white mb-3 uppercase">Aktivitas Bulan Ini</h2>
             <div class="grid grid-cols-1 min-[601px]:grid-cols-3 gap-3">
                 <div class="bg-white/25 rounded-[14px] px-4 py-3 text-white text-center">
                     <p class="font-display text-[2rem] leading-none">{{ $stats['visits'] }}x</p>

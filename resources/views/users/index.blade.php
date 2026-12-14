@@ -43,13 +43,13 @@
             <table class="w-full text-sm">
                 <thead>
                     <tr class="bg-[#F1F1F1] text-left">
-                        <th class="px-4 py-3 font-semibold text-[#333] w-12 text-center">No</th>
-                        <th class="px-4 py-3 font-semibold text-[#333]">Member / Nama</th>
-                        <th class="px-4 py-3 font-semibold text-[#333]">Email</th>
-                        <th class="px-4 py-3 font-semibold text-[#333]">Paket</th>
-                        <th class="px-4 py-3 font-semibold text-[#333] text-center">Status</th>
-                        <th class="px-4 py-3 font-semibold text-[#333]">Masa Aktif</th>
-                        <th class="px-4 py-3 font-semibold text-[#333] text-center w-36">Aksi</th>
+                        <th scope="col" class="px-4 py-3 font-semibold text-[#333] w-12 text-center">No</th>
+                        <th scope="col" class="px-4 py-3 font-semibold text-[#333]">Member / Nama</th>
+                        <th scope="col" class="px-4 py-3 font-semibold text-[#333]">Email</th>
+                        <th scope="col" class="px-4 py-3 font-semibold text-[#333]">Paket</th>
+                        <th scope="col" class="px-4 py-3 font-semibold text-[#333] text-center">Status</th>
+                        <th scope="col" class="px-4 py-3 font-semibold text-[#333]">Masa Aktif</th>
+                        <th scope="col" class="px-4 py-3 font-semibold text-[#333] text-center w-36">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>

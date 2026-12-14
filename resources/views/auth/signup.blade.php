@@ -6,8 +6,8 @@ $labelClass = 'pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text
 
 @section('content')
 <main class="grid flex-1 place-items-center px-4 py-10">
-    <div class="w-full max-w-md rounded-[20px] border-2 border-blue-300 bg-[#F1F1F1] p-6 shadow-[0_16px_30px_rgba(0,0,0,0.2)] sm:p-9">
-        <h1 class="font-display text-center text-[2.2rem] leading-tight text-[#C42B6F]">Gabung TriGym Hari Ini</h1>
+    <section aria-labelledby="signup-heading" class="w-full max-w-md rounded-[20px] border-2 border-blue-300 bg-[#F1F1F1] p-6 shadow-[0_16px_30px_rgba(0,0,0,0.2)] sm:p-9">
+        <h1 id="signup-heading" class="font-display text-center text-[2.2rem] leading-tight text-[#C42B6F]">Gabung TriGym Hari Ini</h1>
         <p class="mt-1 text-center text-sm text-slate-600">Buat akun untuk memulai gaya hidup sehatmu.</p>
 
         @if ($errors->any())
@@ -42,13 +42,13 @@ $labelClass = 'pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text
             </div>
             <label class="flex cursor-pointer items-start gap-2.5 pt-1 text-xs leading-snug text-slate-600">
                 <input type="checkbox" name="terms" value="1" required class="mt-0.5 size-4 shrink-0 accent-[#C42B6F]">
-                <span>Saya menyetujui <a href="#" class="font-semibold text-[#C42B6F] hover:underline">Syarat &amp; Ketentuan</a> dan <a href="#" class="font-semibold text-[#C42B6F] hover:underline">Kebijakan Privasi</a> TriGym.</span>
+                <span>Saya menyetujui <a href="{{ route('legal.terms') }}" class="font-semibold text-[#C42B6F] hover:underline">Syarat &amp; Ketentuan</a> dan <a href="{{ route('legal.privacy') }}" class="font-semibold text-[#C42B6F] hover:underline">Kebijakan Privasi</a> TriGym.</span>
             </label>
             <button type="submit" class="font-display w-full cursor-pointer rounded-full px-6 py-[10px] text-[1.15rem] text-white transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#C42B6F] bg-[#C42B6F] hover:bg-[#d93a82] hover:shadow-[0_5px_0_#7d1a45]">Daftar</button>
         </form>
 
         <p class="mt-6 text-center text-sm text-slate-600">Sudah punya akun? <a href="{{ route('login') }}" class="font-semibold text-[#C42B6F] hover:underline">Masuk</a></p>
-    </div>
+    </section>
 </main>
 
 <script>

@@ -22,12 +22,14 @@ class ProgramController extends Controller
         $member = Auth::user();
 
         return view('programs.index', [
-            'pageTitle' => 'TRIGYM - Program Management',
+            'pageTitle' => 'Daftar Program Latihan - TriGym',
+            'metaDescription' => 'Kelola daftar program latihan TriGym yang dimuat langsung dari API program.',
+            'metaRobots' => 'noindex, nofollow',
             'header' => 'dashboard',
             'footer' => 'app',
+            'script' => 'programs',
             'bodyClass' => 'min-h-screen flex flex-col',
             'member' => $member,
-            'programs' => Program::latest()->get(),
         ]);
     }
 
@@ -39,7 +41,9 @@ class ProgramController extends Controller
         $member = Auth::user();
 
         return view('programs.create', [
-            'pageTitle' => 'TRIGYM - Tambah Program Baru',
+            'pageTitle' => 'Tambah Program Latihan - TriGym',
+            'metaDescription' => 'Tambahkan program latihan baru beserta deskripsinya ke katalog program TriGym.',
+            'metaRobots' => 'noindex, nofollow',
             'header' => 'dashboard',
             'footer' => 'app',
             'bodyClass' => 'min-h-screen flex flex-col',
@@ -71,7 +75,9 @@ class ProgramController extends Controller
         $program = Program::findOrFail($id);
 
         return view('programs.edit', [
-            'pageTitle' => 'TRIGYM - Edit Program',
+            'pageTitle' => 'Edit Program: '.$program->nama.' - TriGym',
+            'metaDescription' => 'Perbarui nama dan deskripsi program latihan '.$program->nama.' di TriGym.',
+            'metaRobots' => 'noindex, nofollow',
             'header' => 'dashboard',
             'footer' => 'app',
             'bodyClass' => 'min-h-screen flex flex-col',

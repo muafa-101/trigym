@@ -18,7 +18,9 @@ class HomeController extends Controller
         $user = Auth::user();
 
         return view('home.index', [
-            'pageTitle' => 'TRIGYM - Solusi Kebugaran Anda',
+            'pageTitle' => 'TriGym - Tempat Fitness Modern, Kelas Grup & Membership',
+            'metaDescription' => 'TriGym adalah pusat kebugaran dengan peralatan modern, personal trainer bersertifikat, kelas yoga hingga HIIT, dan paket membership fleksibel.',
+            'canonicalUrl' => route('home.index'),
             'header' => 'home',
             'footer' => 'legal',
             'script' => 'home',

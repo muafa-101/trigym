@@ -27,7 +27,9 @@ class AuthController extends Controller
         }
 
         return view('auth.signin', [
-            'pageTitle' => 'Sign In - TRIGYM',
+            'pageTitle' => 'Masuk Akun Member - TriGym',
+            'metaDescription' => 'Masuk ke akun member TriGym untuk mengakses dashboard keanggotaan, kode check-in, dan jadwal kelas latihan.',
+            'canonicalUrl' => route('login'),
             'header' => 'auth',
             'footer' => 'legal',
             'bodyClass' => 'flex min-h-screen flex-col',
@@ -63,7 +65,9 @@ class AuthController extends Controller
         $packageId = (int) $request->query('paket', 0);
 
         return view('auth.signup', [
-            'pageTitle' => 'Sign Up - TRIGYM',
+            'pageTitle' => 'Daftar Membership - TriGym',
+            'metaDescription' => 'Daftar akun member TriGym dan pilih paket membership bulanan atau tahunan sesuai kebutuhan latihan Anda.',
+            'canonicalUrl' => route('register'),
             'header' => 'auth',
             'footer' => 'legal',
             'bodyClass' => 'flex min-h-screen flex-col',

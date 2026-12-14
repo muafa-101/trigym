@@ -44,7 +44,9 @@ class DashboardController extends Controller
         ];
 
         return view('dashboard.index', [
-            'pageTitle' => 'TRIGYM - Member Dashboard',
+            'pageTitle' => 'Dashboard Member - TriGym',
+            'metaDescription' => 'Pantau status keramaian gym, masa aktif membership, jadwal kelas, dan statistik kunjungan bulanan Anda di TriGym.',
+            'metaRobots' => 'noindex, nofollow',
             'header' => 'dashboard',
             'footer' => 'app',
             'script' => 'dashboard',
